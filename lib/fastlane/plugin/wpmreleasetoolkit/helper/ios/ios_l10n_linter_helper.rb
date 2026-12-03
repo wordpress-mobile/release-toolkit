@@ -98,15 +98,20 @@ module Fastlane
         #
         # @param [String] base The string in the base language
         # @param [String] translation The translated string
-        # @return [Boolean] `false` if the translation is blank, or either string has a placeholder this can't parse, like the incomplete `%1$l`
+        # @return [Boolean] `true` only if both strings' placeholders parse and the translation keeps the base's leading placeholders, with the same types, and drops at least one trailing one.
+        #         `false` if the translation is blank, has as many placeholders as the base or more, skips a leading or middle placeholder, changes a type,
+        #         or either string has a placeholder this can't parse, like the incomplete `%1$l`.
         #
         def self.only_omits_placeholders?(base:, translation:)
           return false if translation.strip.empty?
 
           base_placeholders = placeholders(base)
           translation_placeholders = placeholders(translation)
+          # Base or translation has malformed placeholders
           return false if base_placeholders.nil? || translation_placeholders.nil?
+          # Translation has as many placeholders as the base, or more
           return false unless translation_placeholders.size < base_placeholders.size
+          # Translation skips a leading or middle placeholder, not just trailing ones
           return false unless translation_placeholders.keys.sort == (1..translation_placeholders.size).to_a
 
           translation_placeholders.all? { |position, type| base_placeholders[position] == type }
