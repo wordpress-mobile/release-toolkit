@@ -149,8 +149,9 @@ module Fastlane
           styles.uniq.size > 1 ? nil : placeholders
         end
 
-        # The argument a placeholder reads, as its conversion with only the length modifiers that change it.
-        # Conversions and lengths are kept distinct, rather than grouped like SwiftGen does, because reading an argument with the wrong size truncates it: `%hhd` shows 300 as 44.
+        # Normalizes a placeholder so that two placeholders compare equal only when they read the same type of argument.
+        # Spellings of the same type collapse to one: `%i` and `%d` both become `d`, and `%ld`, `%qd` and `%D` all become `ld`.
+        # Different sizes stay different: `%hhd` reads a single byte, so it shows 300 as 44, and must not match `%ld`.
         #
         # @param [String, nil] length The length modifier, like `l` in `%ld`
         # @param [String] conversion The conversion character, like `d` in `%ld`
