@@ -76,6 +76,10 @@ describe Fastlane::Helper::Ios::L10nLinterHelper do
       expect(only_omits?('%1$d items', '%1$d elemente')).to be false
     end
 
+    it 'rejects a translation with more placeholders than the base, as it would read an argument the base never passes' do
+      expect(only_omits?('%1$@ has likes', '%1$@ are %2$d aprecieri')).to be false
+    end
+
     it 'rejects a blank translation' do
       expect(only_omits?('%1$@ of %2$@ used', '')).to be false
       expect(only_omits?('%1$@ of %2$@ used', ' ')).to be false
