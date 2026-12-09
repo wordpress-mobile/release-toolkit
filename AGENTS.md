@@ -22,6 +22,7 @@ bundle install && bundle exec rubocop && bundle exec rspec
 
 ```sh
 bundle install                          # Install dependencies
+BUNDLE_WITHOUT=screenshots bundle install  # Install dependencies except rmagick (only needed by `promo_screenshots`; requires ImageMagick)
 bundle exec rspec                       # Run all tests
 bundle exec rspec spec/path_spec.rb     # Run a single test file
 bundle exec rubocop                     # Run linter
