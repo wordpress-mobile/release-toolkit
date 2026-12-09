@@ -18,7 +18,7 @@ _None_
 
 ### Internal Changes
 
-_None_
+- Move `rmagick` to a `screenshots` Bundler group so contributors can skip it with `BUNDLE_WITHOUT=screenshots`. [#PR]
 
 ## 15.4.1
 
