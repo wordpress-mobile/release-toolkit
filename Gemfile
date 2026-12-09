@@ -18,7 +18,9 @@ gem 'simplecov', '~> 0.16.1'
 gem 'webmock', require: false
 gem 'yard'
 
-# Only needed by the `promo_screenshots` action. Opt out with `BUNDLE_WITHOUT=screenshots` to skip installing ImageMagick.
+# Only needed by the `promo_screenshots` action
+# - `rmagick` needs ImageMagick (version 6 or 7) to compile (`brew install imagemagick`)
+# - Opt out with `BUNDLE_WITHOUT=screenshots` to skip it (e.g. if you don't want to install ImageMagick locally)
 group :screenshots do
   gem 'rmagick', '~> 5.3'
 end
