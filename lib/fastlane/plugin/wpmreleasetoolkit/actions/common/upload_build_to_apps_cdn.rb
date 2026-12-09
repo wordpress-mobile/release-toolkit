@@ -139,7 +139,9 @@ module Fastlane
         # Add the closing boundary
         post_body << "--#{boundary}--"
 
-        [post_body.join("\r\n"), content_type]
+        # The file content is binary, while text fields like `release_notes` can contain non-ASCII UTF-8 (e.g. "⌘").
+        # Joining them as-is raises Encoding::CompatibilityError, so join the raw bytes instead.
+        [post_body.map(&:b).join("\r\n".b), content_type]
       end
 
       # Parse the successful response and return a hash with the upload details
