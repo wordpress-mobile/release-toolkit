@@ -176,6 +176,38 @@ describe Fastlane::Actions::UploadBuildToAppsCdnAction do
       end
     end
 
+    it 'uploads release notes containing non-ASCII characters' do
+      release_notes = '<p>⌘Q closes the window — “Quit Completely” really quits.</p>'
+      with_tmp_file(named: test_filename, content: test_file_content) do |file_path|
+        stub_request(:post, api_url)
+          .to_return(
+            status: 200,
+            body: stub_success_response,
+            headers: { 'Content-Type' => 'application/json' }
+          )
+
+        run_described_fastlane_action(
+          site_id: test_site_id,
+          api_token: test_api_token,
+          product: test_product,
+          build_type: test_build_type,
+          visibility: test_visibility,
+          platform: test_platform,
+          version: test_version,
+          file_path: file_path,
+          release_notes: release_notes
+        )
+
+        expect(WebMock).to(
+          have_requested(:post, api_url).with do |req|
+            # The body is raw bytes; compare bytes so the UTF-8 notes arrive unchanged.
+            expect(req.body.b).to include(expected_form_part(name: 'release_notes', value: release_notes).b)
+            true
+          end
+        )
+      end
+    end
+
     it 'handles API validation errors properly' do
       with_tmp_file(named: test_filename, content: test_file_content) do |file_path|
         # Stub the WordPress.com API request to return a validation error

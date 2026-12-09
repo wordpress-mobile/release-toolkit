@@ -14,7 +14,7 @@ _None_
 
 ### Bug Fixes
 
-_None_
+- Fix `upload_build_to_apps_cdn` failing with `Encoding::CompatibilityError` when `release_notes` (or another text field) contains non-ASCII characters. [#793]
 
 ### Internal Changes
 
